@@ -35,7 +35,7 @@ def handle(
         split_on = decoded.index(":")
         if split_on > 0:
             user = decoded[:split_on]
-            password = decoded[split_on+1:]
+            password = decoded[split_on + 1 :]
             user_id = authenticate_user(user, password)
             if user_id is not None:
                 # Success!

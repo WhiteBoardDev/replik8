@@ -8,9 +8,15 @@ function copyToClipboard(id_to_copy) {
 </script>
 
 <div class="card">
+    {% if error_message is not none %}
+    <div class="alert theme-danger">
+        <p>{{error_message}}</p>
+    </div>
+    {% endif %}
     {% if invite_url is not none %}
-        <p>Share the following URL and secret with the person to invite. The invite expires in 3 days and can be used 1 time. Click to copy to clipboard.</p>
-
+        <div class="alert theme-accent">
+            <p>Share the following URL and secret with the person to invite. The invite expires in 3 days and can be used 1 time. Click to copy to clipboard.</p>
+        </div>
         <h6>Invite URL</h6>
         <button onclick="copyToClipboard('invite_url')" class="btn btn-light">&#128203; 
             <pre id="invite_url">{{invite_url}}</pre>
@@ -24,7 +30,4 @@ function copyToClipboard(id_to_copy) {
 
     {% endif %}
 
-    {% if error_message is not none %}
-        <p>{{error_message}}</p>
-    {% endif %}
 </div>

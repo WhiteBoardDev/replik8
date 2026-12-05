@@ -1,3 +1,4 @@
+from sqlite_utils.db import Table
 from shared_utils.app_logging import get_logger
 import threading
 from pathlib import Path
@@ -30,3 +31,8 @@ def get_db() -> Database:
         _db_cache[thread_id] = _con
         assert len(_db_cache) < _max_connections
     return _db_cache[thread_id]
+
+
+def ensure_column_exists(col_name: str, table: Table, col_type: type):
+    if col_name not in table.columns_dict:
+        table.add_column(col_name, col_type)

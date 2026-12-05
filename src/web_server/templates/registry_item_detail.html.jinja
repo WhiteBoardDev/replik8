@@ -3,11 +3,11 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 {% for nav_path in registry_item_detail.path_location %}
-                <li class="breadcrumb-item active" aria-current="page">{{nav_path}}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{nav_path}}&nbsp/&nbsp</li>
                 {% endfor %}
             </ol>
         </nav>
-        <div class="alert alert-primary" role="alert">
+        <div class="alert theme-primary" role="alert">
             <h2>{{registry_item_detail.name}}</h2>
         </div>
         <div class="content">

@@ -20,7 +20,7 @@ _path_validator = (
     .build()
 )
 _name_validator = FieldValidatorBuilder("name").length(1, 100).build()
-_description_validator = FieldValidatorBuilder("description").length(1, 50).build()
+_description_validator = FieldValidatorBuilder("description").length(1, 1000).build()
 
 
 def _reduce_errors(

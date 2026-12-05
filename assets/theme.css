@@ -1,0 +1,45 @@
+:root {
+  --bs-radius-1: .0625rem;
+  --bs-radius-2: .09375rem;
+  --bs-radius-3: .125rem;
+  --bs-radius-4: .1875rem;
+  --bs-radius-5: .25rem;
+  --bs-radius-6: .3125rem;
+  --bs-radius-7: .375rem;
+  --bs-radius-8: .4375rem;
+  --bs-radius-9: .5rem;
+  --bs-border-width: 2px;
+  --bs-shadow-strength: 1.75;
+  --bs-primary-base: var(--bs-cyan-500);
+  --bs-primary-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
+  --bs-primary-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+  --bs-primary-bg: var(--bs-cyan-500);
+  --bs-primary-bg-subtle: light-dark(var(--bs-cyan-100), var(--bs-cyan-900));
+  --bs-primary-bg-muted: light-dark(var(--bs-cyan-200), var(--bs-cyan-800));
+  --bs-primary-border: light-dark(var(--bs-cyan-300), var(--bs-cyan-600));
+  --bs-primary-focus-ring: light-dark(color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-cyan-500) 75%, var(--bs-bg-body)));
+  --bs-primary-contrast: var(--bs-gray-900);
+  --bs-accent-base: var(--bs-purple-500);
+  --bs-accent-fg: light-dark(var(--bs-purple-600), color-mix(in oklch, var(--bs-purple-400), var(--bs-purple-300)));
+  --bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-300));
+  --bs-accent-bg: var(--bs-purple-500);
+  --bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+  --bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+  --bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+  --bs-accent-focus-ring: light-dark(color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-purple-500) 75%, var(--bs-bg-body)));
+  --bs-body-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bs-shadow-strength: 2.4;
+  }
+}
+
+[data-bs-theme="dark"] {
+  --bs-shadow-strength: 2.4;
+}
+
+[data-bs-theme="light"] {
+  --bs-shadow-strength: 1.75;
+}

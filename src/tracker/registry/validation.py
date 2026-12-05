@@ -45,7 +45,9 @@ class FieldValidatorBuilder:
         return validator
 
 
-def validate_chain(outcomes: Iterable[None | InvalidUserInputError]) -> None | InvalidUserInputError:
+def validate_chain(
+    outcomes: Iterable[None | InvalidUserInputError],
+) -> None | InvalidUserInputError:
     possible_error = [x for x in outcomes if isinstance(x, InvalidUserInputError)]
     if len(possible_error) > 0:
         return possible_error[0]

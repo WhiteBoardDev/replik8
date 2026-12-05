@@ -1,3 +1,4 @@
+import shutil
 from dataclasses import dataclass
 import dataclasses
 import urllib.request
@@ -9,43 +10,53 @@ _asset_destination = "generated/assets"
 
 
 @dataclass
-class GeneratedAsset:
+class Asset:
     name: str
-    source_url: str
     integrity_hash: str
+    source_file_name: str | None = None
+    source_url: str | None = None
 
     def local_destination(self) -> str:
         file_name = self.name.split("/")[-1]
         return f"{_asset_destination}/{file_name}"
 
 
-_generated_assets = (
-    GeneratedAsset(
-        name="bootstrap_5.3.8.min.css",
-        source_url="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
-        integrity_hash="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB",
+_assets = (
+    Asset(
+        name="bootstrap_6.0.0-alpha1.min.css",
+        source_url="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css",
+        integrity_hash="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe",
     ),
-    GeneratedAsset(
+    Asset(
         name="htmx_2.0.10.min.js",
         source_url="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js",
         integrity_hash="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V",
+    ),
+    Asset(
+        name="theme.css",
+        source_file_name="theme.css",
+        integrity_hash="sha384-8Z+UnX0/kuKEXjp23cwesgPnIn9J3DPvgDOBJRm6ktZ3lFUabyTZ1gIyX4LzAekP",
     ),
 )
 
 pathlib.Path(_asset_destination).mkdir(parents=True, exist_ok=True)
 
 
-for asset in _generated_assets:
+for asset in _assets:
     if not os.path.isfile(asset.local_destination()):
-        urllib.request.urlretrieve(asset.source_url, asset.local_destination())
+        if asset.source_url is not None:
+            urllib.request.urlretrieve(asset.source_url, asset.local_destination())
+        elif asset.source_file_name is not None:
+            shutil.copy2(f"assets/{asset.source_file_name}", asset.local_destination())
+        else:
+            raise Exception(
+                f"asset {asset.name} must have either a source_url or source_file_name"
+            )
 
 
-css_assets = [x for x in _generated_assets if x.name.endswith(".css")]
-
-js_assets = [x for x in _generated_assets if x.name.endswith(".js")]
-
-
-all_known_asset_paths = set([x.local_destination() for x in _generated_assets])
+css_assets = [x for x in _assets if x.name.endswith(".css")]
+js_assets = [x for x in _assets if x.name.endswith(".js")]
+all_known_asset_paths = set([x.local_destination() for x in _assets])
 
 
 def main():

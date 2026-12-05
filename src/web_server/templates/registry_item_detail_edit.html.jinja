@@ -7,7 +7,7 @@
         hx-put="/registry-item-detail">
 
             {% if edit_error_msg %}
-                <div class="alert alert-warning">
+                <div class="alert theme-warning">
                 <p>{{edit_error_msg}}</p>
                 <p>Please try again.</p>
                 </div>
@@ -36,7 +36,7 @@
                 {% endfor %}
             </ol>
         </nav>
-        <div class="alert alert-primary" role="alert">
+        <div class="alert theme-primary" role="alert">
             <h2>{{registry_item_detail.name}}</h2>
         </div>
         <div class="content">

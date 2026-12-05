@@ -26,8 +26,24 @@ class User:
     created_by: str
 
 
-_user_name_validator = FieldValidatorBuilder("username").length(1, 25).matches_regex("^[a-zA-Z0-9]+$", "Lower case letters, upper case letters, and numbers only").build()
-_password_validator = FieldValidatorBuilder("password").length(12, 30).matches_regex("^[a-zA-Z0-9!@#$%^&*]+$","Passwords may contain only a-z, numbers, and symbols !@#$%^&*").build()
+_user_name_validator = (
+    FieldValidatorBuilder("username")
+    .length(1, 25)
+    .matches_regex(
+        "^[a-zA-Z0-9]+$", "Lower case letters, upper case letters, and numbers only"
+    )
+    .build()
+)
+_password_validator = (
+    FieldValidatorBuilder("password")
+    .length(12, 30)
+    .matches_regex(
+        "^[a-zA-Z0-9!@#$%^&*]+$",
+        "Passwords may contain only a-z, numbers, and symbols !@#$%^&*",
+    )
+    .build()
+)
+
 
 def _users_table() -> Table:
     return get_db().table("users")
@@ -67,14 +83,13 @@ def create_user(
     Creates a new user account. returns the ID of the new user
     """
 
-    possible_validation_error = validate_chain((
-        _user_name_validator(name),
-        _password_validator(plaintext_password)
-    ))
+    possible_validation_error = validate_chain(
+        (_user_name_validator(name), _password_validator(plaintext_password))
+    )
 
     if possible_validation_error is not None:
         return possible_validation_error
-    
+
     pw_parts = _hash_pass(plaintext_password)
     peer_key = _generate_secure_string(36)
     user = User(

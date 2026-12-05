@@ -24,11 +24,13 @@
     }
 
 </style>
-<div id="registry-navigation-tree">
-    <ul>
-        {% for registry_tree_item in registry_tree['child_paths'] %}
-        {% include 'registry_tree_item_collapsed.html.jinja' %}
-        {% endfor %}
-    </ul>
+<div class="border-left">
+    <div id="registry-navigation-tree">
+        <ul>
+            {% for registry_tree_item in registry_tree['child_paths'] %}
+            {% include 'registry_tree_item_collapsed.html.jinja' %}
+            {% endfor %}
+        </ul>
+    </div>
 </div>
 {% endblock %}

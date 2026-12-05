@@ -24,7 +24,7 @@ def response_to_annouce(
     Delegate to other functional areas as needed.
     """
     possible_error = upsert_peer(annouce_request)
-    if possible_error is not None:
+    if isinstance(possible_error, InvalidUserInputError):
         return possible_error
-    peers = get_peers(annouce_request)
+    peers = get_peers(possible_error.info_hash_v1)
     return AnnouceResponse(_default_interval, peers)

@@ -8,7 +8,7 @@
            hx-swap="outerHTML" 
            hx-post='/add-torrent'>
         {% if error %}
-            <div class="alert alert-warning">
+            <div class="alert theme-warning">
             <p>{{error}}</p>
             <p>Please try again.</p>
             </div>
@@ -21,7 +21,7 @@
                 <input class="form-control" value="/unsorted" id="registry-path" type="text" name="registry_path"></input>
 
                 <label for="description">Description</label>
-                <textarea class="form-control" id="description" name="description" rows=5 cols=33></textarea> 
+                <textarea class="form-control" id="description" name="description" rows=5 cols=33 minlength="1" maxlength="1000"></textarea> 
 
                 <button class="btn btn-primary">Upload</button>
             </div>
