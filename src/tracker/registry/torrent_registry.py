@@ -6,21 +6,19 @@ from .internal.registry_data_access import *
 from .RegistryItem import RegistryItem
 from tracker.registry.registry_navigation import refresh_nagivation_tree
 from tracker.TorrentFile import TorrentFile
-from shared_utils import app_logging
-import re
 
-_logger = app_logging.get_logger("torrent_registry")
-
+_logger = get_logger("torrent_registry")
 
 _path_validator = (
     FieldValidatorBuilder("path")
     .matches_regex(
-        r"^/(?:[a-zA-Z]+/?[a-zA-Z]+)*$", "Path must only contain alpha characters"
+        r"^(?:/[a-zA-Z _]+){0,10}$",
+        "Path must only contain alpha characters and spaces",
     )
     .build()
 )
 _name_validator = FieldValidatorBuilder("name").length(1, 100).build()
-_description_validator = FieldValidatorBuilder("description").length(1, 1000).build()
+_description_validator = FieldValidatorBuilder("description").length(1, 5000).build()
 
 
 def _reduce_errors(
@@ -136,7 +134,7 @@ def add_new_item(
     if isinstance(insert_resp, InvalidUserInputError):
         return insert_resp
     refresh_nagivation_tree()
-
+    _logger.info(f"Created new registry item {info_hash_v1}")
     return info_hash_v1
 
 

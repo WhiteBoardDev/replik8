@@ -1,4 +1,4 @@
-import glob
+from shared_utils.url_base64 import to_base64_url
 from .internal.registry_data_access import get_by_path
 from dataclasses import dataclass
 from tracker.datastore.connection import get_db
@@ -61,14 +61,14 @@ class NavigationPath:
         return self.full_path.split("/")[-1]
 
     @property
-    def html_safe_path(self):
-        return self.full_path.replace("/", "-")
+    def base64_path(self):
+        return to_base64_url(self.full_path)
 
     def as_dict(self):
         return {
             "full_path": self.full_path,
             "leaf_path": self.leaf_path,
-            "html_safe_path": self.html_safe_path,
+            "base64_path": self.base64_path,
         }
 
 

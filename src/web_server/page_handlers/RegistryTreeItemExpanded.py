@@ -1,3 +1,5 @@
+from shared_utils.url_base64 import from_base64_url
+import base64
 from tracker.registry.registry_navigation import get_navigation_at_path
 import web_server.templates.template_render as template_render
 from typing import override
@@ -20,7 +22,8 @@ class RegistryTreeItemExpanded(PageHandlerAbs):
     @override
     def handle_get(self, req: RequestAttrs, res: ResponseFuncs) -> None:
 
-        item_path = req.query_params["path"][0]
+        b64_item_path = req.query_params["path"][0]
+        item_path = from_base64_url(b64_item_path)
         nav_element = get_navigation_at_path(item_path)
         res.send_response(200)
         res.send_header("Content-Type", "text/html")

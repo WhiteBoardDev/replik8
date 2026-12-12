@@ -5,7 +5,7 @@ from web_server.page_handlers.RedeemInviteHandler import RedeemInviteHandler
 from web_server.page_handlers.SignOutHandler import SignOutHandler
 from web_server.page_handlers.UserManagementHandler import UserManagementHandler
 from web_server.page_handlers.RegistryItemDownloadHandler import (
-    RegistryItemDownloadHandler,
+    RegistryItemAPIHandler,
 )
 from .page_handlers.RegistryItemDetailHander import RegistryItemDetailHandler
 from .page_handlers.RegistryTreeItemExpanded import RegistryTreeItemExpanded
@@ -74,7 +74,7 @@ _all_route_handlers: list[PageHandlerAbs] = [
     RegistryTreeItemCollapsed(),
     RegistryTreeItemExpanded(),
     RegistryItemDetailHandler(),
-    RegistryItemDownloadHandler(announce_url=args.announce_url),
+    RegistryItemAPIHandler(announce_url=args.announce_url, server_id=args.server_id),
     UserManagementHandler(args.website_base_url),
     SignOutHandler(),
     _redeem_invite_handler,

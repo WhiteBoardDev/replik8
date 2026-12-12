@@ -93,5 +93,8 @@ def update_values(info_hash_v1: bytes, name: str, description: str, path: str):
 
 
 def delete_registry_item(info_hash_v1: bytes):
+    files_table = _get_registry_item_files_table()
+    files_table.delete_where("info_hash_v1 = ?", [info_hash_v1])
+
     table = _get_table()
     table.delete(pk_values=[info_hash_v1])
