@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from re import I
 from typing import Self, Iterator, Sequence
-from io import StringIO
 
 
 type AcceptedBencoderTypes = (
@@ -72,86 +71,80 @@ class Bencoder:
         return bytes(self.message)
 
 
-def _parse_int(message: Iterator[int]) -> int:
-    int_buffer = StringIO()
-    for byte in message:
-        char = chr(byte)
-        if char.isdigit():
-            int_buffer.write(char)
+class BencodeParser:
+    def __init__(self, buffer: bytes):
+        self.buffer = buffer
+        self.pos = 0
+
+    def parse(self) -> dict | list | int | bytes | None:
+        char = self.next()
+        if char == "d":
+            return self._parse_dict()
+        elif char == "i":
+            return self._parse_int()
+        elif char.isdigit():
+            self.pos -= 1 # already read first digit of length, so back up
+            return self._parse_str()
+        elif char == "l":
+            return self._parse_list()
         elif char == "e":
-            break
+            return None
         else:
-            raise Exception("malformed bencoded int")
-    return int(int_buffer.getvalue())
+            raise Exception("unable to parse bencoded message due to unsupported type")
 
+    def exhausted(self) -> bool:
+        return self.pos >= len(self.buffer)
 
-def _parse_str(prev_char: str, message: Iterator[int]) -> bytes:
-    assert len(prev_char) == 1
-    int_buffer = StringIO()
-    int_buffer.write(prev_char)
-    for byte in message:
-        char = chr(byte)
-        if char.isdigit():
-            int_buffer.write(char)
-        elif char == ":":
-            break
-        else:
-            raise Exception("malformed bencoded string")
-    str_len = int(int_buffer.getvalue())
-    if str_len == 0:
-        return bytes()
-    val_buff = bytearray(str_len)
-    chars_written = 0
-    for char in message:
-        val_buff[chars_written] = char
-        chars_written += 1
-        if chars_written >= str_len:
-            break
-    return bytes(val_buff)
+    def next(self) -> str:
+        b = self.buffer[self.pos]
+        self.pos += 1
+        return chr(b)
 
+    def _parse_int(self) -> int:
+        start = self.pos
+        while not self.exhausted() and self.next().isdigit():
+            pass
+        return int(self.buffer[start:self.pos-1])
 
-def _parse_list(message: Iterator[int]) -> list:
-    result = list()
-    for current_byte in message:
-        current_char = chr(current_byte)
-        if current_char == "e":
-            return result
-        result.append(_parse(current_char, message))
-    raise Exception("unable to parse bencoded list")
+    def _parse_str(self) -> bytes:
+        len_start = self.pos
+        while not self.exhausted():
+            if self.next() == ":":
+                str_len = int(self.buffer[len_start:self.pos-1])
+                str_end = self.pos + str_len
+                val = self.buffer[self.pos:str_end]
+                self.pos = str_end
+                return val
+        raise Exception("unable to parse bencoded str")
 
+    def _parse_list(self) -> list:
+        result = list()
+        while not self.exhausted():
+            val = self.parse()
+            if val is None:
+                return result
+            result.append(val)
+        raise Exception("unable to parse bencoded list")
 
-def _parse_dict(message: Iterator[int]) -> dict:
-    result = dict()
-    current_dict_key: int | bytes | None = None
-    for current_byte in message:
-        current_char = chr(current_byte)
-        if current_char == "e":
-            return result
-        val = _parse(current_char, message)
-        if current_dict_key is None:
-            current_dict_key = val
-        else:
-            result[current_dict_key] = val
-            current_dict_key = None
-    raise Exception("unable to parse dict from message")
-
-
-def _parse(char, message_iter):
-    if char == "d":
-        return _parse_dict(message_iter)
-    elif char == "i":
-        return _parse_int(message_iter)
-    elif char.isdigit():
-        return _parse_str(char, message_iter)
-    elif char == "l":
-        return _parse_list(message_iter)
-    else:
-        raise Exception("unable to parse bencoded message due to unsupported type")
+    def _parse_dict(self) -> dict:
+        result = dict()
+        current_dict_key: int | bytes | None = None
+        while not self.exhausted():
+            val = self.parse()
+            if val is None:
+                return result
+            if current_dict_key is None:
+                if isinstance(val, bytes):
+                    current_dict_key = val
+                else:
+                    raise Exception("unable to parse dict from message: key must be 'bytes'")
+            else:
+                result[current_dict_key] = val
+                current_dict_key = None
+        raise Exception("unable to parse dict from message")
 
 
 def parse_bencoded_message(input: bytes) -> Iterator[dict | list | int | bytes]:
-    message_iter = iter(input)
-    for m in message_iter:
-        yield _parse(chr(m), message_iter)
-        next(message_iter) # skip over 'e' that we ended on
-    raise Exception("unable to parse bencoded message due to empty input")
+    parser = BencodeParser(input)
+    while not parser.exhausted():
+        yield parser.parse()
