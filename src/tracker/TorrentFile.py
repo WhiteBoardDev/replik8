@@ -5,7 +5,7 @@ import hashlib
 
 class TorrentFile:
     def __init__(self, file_name: str, file_contents: bytes):
-        torrent_dict = parse_bencoded_message(file_contents)
+        torrent_dict = next(parse_bencoded_message(file_contents))
         assert isinstance(torrent_dict, dict)
         self.torrent_dict = torrent_dict
         self.file_name = file_name

@@ -163,18 +163,23 @@ def _parse_dict(message: Iterator[int]) -> dict:
     raise Exception("unable to parse dict from message")
 
 
-def parse_bencoded_message(input: bytes) -> dict | list | int | bytes:
+def _parse(m, message_iter):
+    char = chr(m)
+    if char == "d":
+        return _parse_dict(message_iter)
+    elif char == "i":
+        return _parse_int(message_iter)
+    elif char.isdigit():
+        return _parse_str(char, message_iter)
+    elif char == "l":
+        return _parse_list(message_iter)
+    else:
+        raise Exception("unable to parse bencoded message due to unsupported type")
+
+
+def parse_bencoded_message(input: bytes) -> Iterator[dict | list | int | bytes]:
     message_iter = iter(input)
-    for byte in message_iter:
-        char = chr(byte)
-        if char == "d":
-            return _parse_dict(message_iter)
-        elif char == "i":
-            return _parse_int(message_iter)
-        elif char.isdigit():
-            return _parse_str(char, message_iter)
-        elif char == "l":
-            return _parse_list(message_iter)
-        else:
-            raise Exception("unable to parse bencoded message due to unsupported type")
+    for m in message_iter:
+        yield _parse(m, message_iter)
+        next(message_iter)
     raise Exception("unable to parse bencoded message due to empty input")

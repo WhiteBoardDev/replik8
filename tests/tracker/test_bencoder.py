@@ -24,7 +24,7 @@ def test_decimal_and_dict():
 def test_parse_bencoded_dict():
 
     input = b"d8:completei2e10:incompletei0e8:intervali1800e5:peersld2:ip4:12344:porti4567eeee"
-    resp = bencoder.parse_bencoded_message(input)
+    resp = next(bencoder.parse_bencoded_message(input))
 
     assert resp == dict(
         {
@@ -45,7 +45,7 @@ def test_single_file_v2():
                 input.extend(chunk)
             else:
                 break
-        resp = bencoder.parse_bencoded_message(bytes(input))
+        resp = next(bencoder.parse_bencoded_message(bytes(input)))
         print(resp)
         assert resp == dict(
             {
@@ -82,7 +82,7 @@ def test_multi_file_v2():
                 input.extend(chunk)
             else:
                 break
-        resp = bencoder.parse_bencoded_message(bytes(input))
+        resp = next(bencoder.parse_bencoded_message(bytes(input)))
         assert resp == dict(
             {
                 b"created by": b"qBittorrent v5.2.4",
@@ -121,3 +121,20 @@ def test_multi_file_v2():
                 b"piece layers": {},
             }
         )
+
+
+def test_multiple_objects_in_stream():
+    input = b"i42ed8:completei2e10:incompletei0e8:intervali1800e5:peersld2:ip4:12344:porti4567eeee"
+
+    resp = bencoder.parse_bencoded_message(input)
+    assert next(resp) == int(42)
+    assert next(resp) == dict(
+        {
+            b"interval": 1800,
+            b"complete": 2,
+            b"incomplete": 0,
+            b"peers": [{b"ip": b"1234", b"port": 4567}],
+        }
+    )
+
+
