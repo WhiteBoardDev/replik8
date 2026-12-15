@@ -13,12 +13,13 @@ class TorrentFile:
         self.files: list[tuple[str, int]] = []
         self.file_lengths: list[int] = []
         self.total_size = 0
+        info = self.get_info()
         if info_files is not None:
             for file in info_files:
                 assert isinstance(file, dict)
                 length = file[b"length"]
                 assert isinstance(length, int)
-                self.total_size = +length
+                self.total_size += length
                 file_path = file[b"path"]
                 assert isinstance(file_path, list)
                 full_path = StringIO()
@@ -28,6 +29,13 @@ class TorrentFile:
                         full_path.write("/")
                     full_path.write(path.decode("utf-8"))
                 self.files.append((full_path.getvalue(), length))
+        elif b"length" in info:
+            length = info[b"length"]
+            assert isinstance(length, int)
+            self.total_size = length
+            name = info[b"name"]
+            assert isinstance(name, bytes)
+            self.files.append((name.decode("utf-8"), length))
         piece_length = torrent_dict[b"info"][b"piece length"]
         assert isinstance(piece_length, int)
         self.piece_length = piece_length

@@ -62,6 +62,7 @@ def _copy_and_customize_info_dict(info_dict_original: dict, server_id: str) -> d
         "pieces": info_dict_original[b"pieces"],
     }
 
+    _add_key_if_present(b"length", info_dict_original, updated_info_dict)
     _add_key_if_present(b"files", info_dict_original, updated_info_dict)
     _add_key_if_present(b"file tree", info_dict_original, updated_info_dict)
     _add_key_if_present(b"meta version", info_dict_original, updated_info_dict)
