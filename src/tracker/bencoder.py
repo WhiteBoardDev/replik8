@@ -114,18 +114,9 @@ def _parse_list(message: Iterator[int]) -> list:
     result = list()
     for current_byte in message:
         current_char = chr(current_byte)
-        if current_char.isdigit():
-            result.append(_parse_str(current_char, message))
-        elif current_char == "i":
-            result.append(_parse_int(message))
-        elif current_char == "l":
-            result.append(_parse_list(message))
-        elif current_char == "d":
-            result.append(_parse_dict(message))
-        elif current_char == "e":
+        if current_char == "e":
             return result
-        else:
-            raise Exception("unable to parse bencoded list")
+        result.append(_parse(current_char, message))
     raise Exception("unable to parse bencoded list")
 
 
@@ -134,37 +125,18 @@ def _parse_dict(message: Iterator[int]) -> dict:
     current_dict_key: int | bytes | None = None
     for current_byte in message:
         current_char = chr(current_byte)
-        if current_char.isdigit():
-            str_val = _parse_str(current_char, message)
-            if current_dict_key is None:
-                current_dict_key = str_val
-            else:
-                result[current_dict_key] = str_val
-                current_dict_key = None
-        elif current_char == "i":
-            val = _parse_int(message)
-            if current_dict_key is None:
-                current_dict_key = val
-            else:
-                result[current_dict_key] = val
-                current_dict_key = None
-        elif current_char == "l":
-            assert current_dict_key is not None
-            result[current_dict_key] = _parse_list(message)
-            current_dict_key = None
-        elif current_char == "d":
-            assert current_dict_key is not None
-            result[current_dict_key] = _parse_dict(message)
-            current_dict_key = None
-        elif current_char == "e":
+        if current_char == "e":
             return result
+        val = _parse(current_char, message)
+        if current_dict_key is None:
+            current_dict_key = val
         else:
-            raise Exception("unable to parse dict from message")
+            result[current_dict_key] = val
+            current_dict_key = None
     raise Exception("unable to parse dict from message")
 
 
-def _parse(m, message_iter):
-    char = chr(m)
+def _parse(char, message_iter):
     if char == "d":
         return _parse_dict(message_iter)
     elif char == "i":
@@ -180,6 +152,6 @@ def _parse(m, message_iter):
 def parse_bencoded_message(input: bytes) -> Iterator[dict | list | int | bytes]:
     message_iter = iter(input)
     for m in message_iter:
-        yield _parse(m, message_iter)
-        next(message_iter)
+        yield _parse(chr(m), message_iter)
+        next(message_iter) # skip over 'e' that we ended on
     raise Exception("unable to parse bencoded message due to empty input")
