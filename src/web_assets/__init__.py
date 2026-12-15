@@ -23,9 +23,9 @@ class Asset:
 
 _assets = (
     Asset(
-        name="bootstrap_6.0.0-alpha1.min.css",
-        source_url="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css",
-        integrity_hash="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe",
+        name="bootstrap_6.0.0-alpha.2.min.css",
+        source_url="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css",
+        integrity_hash="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ",
     ),
     Asset(
         name="htmx_2.0.10.min.js",
@@ -37,6 +37,11 @@ _assets = (
         source_file_name="theme.css",
         integrity_hash="sha384-8Z+UnX0/kuKEXjp23cwesgPnIn9J3DPvgDOBJRm6ktZ3lFUabyTZ1gIyX4LzAekP",
     ),
+    Asset(
+        "bootstrap_5.3.3.bundle.min.js",
+        source_url="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+        integrity_hash="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    )
 )
 
 pathlib.Path(_asset_destination).mkdir(parents=True, exist_ok=True)
