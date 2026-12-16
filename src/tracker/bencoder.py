@@ -140,7 +140,10 @@ class BencodeParser:
         while not self.exhausted():
             val = self.parse()
             if val is None:
-                return result
+                if current_dict_key is not None:
+                    raise Exception("unable to parse dict from message: dangling key")
+                else:
+                    return result
             if current_dict_key is None:
                 if isinstance(val, bytes):
                     current_dict_key = val
