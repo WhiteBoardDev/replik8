@@ -102,6 +102,8 @@ class BencodeParser:
 
     def _parse_int(self) -> int:
         start = self.pos
+        if not self.exhausted() and self.buffer[self.pos] == ord("-"):
+            self.pos += 1
         while not self.exhausted():
             c = self.next()
             if c == "e":
