@@ -102,9 +102,12 @@ class BencodeParser:
 
     def _parse_int(self) -> int:
         start = self.pos
-        while not self.exhausted() and self.next().isdigit():
-            pass
-        return int(self.buffer[start:self.pos-1])
+        while not self.exhausted():
+            c = self.next()
+            if c == "e":
+                return int(self.buffer[start:self.pos-1])
+            if not c.isdigit():
+                raise Exception("malformed bencoded int")
 
     def _parse_str(self) -> bytes:
         len_start = self.pos
