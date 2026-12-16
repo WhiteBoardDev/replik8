@@ -112,6 +112,8 @@ class BencodeParser:
             if self.next() == ":":
                 str_len = int(self.buffer[len_start:self.pos-1])
                 str_end = self.pos + str_len
+                if str_end > len(self.buffer):
+                    raise Exception("truncated bencoded str")
                 val = self.buffer[self.pos:str_end]
                 self.pos = str_end
                 return val
