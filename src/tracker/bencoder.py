@@ -110,6 +110,7 @@ class BencodeParser:
                 return int(self.buffer[start:self.pos-1])
             if not c.isdigit():
                 raise Exception("malformed bencoded int")
+        raise Exception("unterminated bencoded int")
 
     def _parse_str(self) -> bytes:
         len_start = self.pos
