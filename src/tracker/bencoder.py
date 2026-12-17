@@ -90,7 +90,9 @@ class BencodeParser:
         elif char == "e":
             return None
         else:
-            raise Exception("unable to parse bencoded message due to unsupported type")
+            raise Exception(
+                "unable to parse bencoded message due to unsupported type or malformed string"
+            )
 
     def exhausted(self) -> bool:
         return self.pos >= len(self.buffer)
