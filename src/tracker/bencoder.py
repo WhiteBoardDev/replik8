@@ -77,7 +77,7 @@ class BencodeParser:
         self.pos = 0
 
     def parse(self) -> dict | list | int | bytes | None:
-        char = self.next()
+        char = self._get_char()
         if char == "d":
             return self._parse_dict()
         elif char == "i":
@@ -97,7 +97,7 @@ class BencodeParser:
     def exhausted(self) -> bool:
         return self.pos >= len(self.buffer)
 
-    def next(self) -> str:
+    def _get_char(self) -> str:
         b = self.buffer[self.pos]
         self.pos += 1
         return chr(b)
@@ -107,7 +107,7 @@ class BencodeParser:
         if not self.exhausted() and self.buffer[self.pos] == ord("-"):
             self.pos += 1
         while not self.exhausted():
-            c = self.next()
+            c = self._get_char()
             if c == "e":
                 return int(self.buffer[start:self.pos-1])
             if not c.isdigit():
@@ -117,7 +117,7 @@ class BencodeParser:
     def _parse_str(self) -> bytes:
         len_start = self.pos
         while not self.exhausted():
-            if self.next() == ":":
+            if self._get_char() == ":":
                 str_len = int(self.buffer[len_start:self.pos-1])
                 str_end = self.pos + str_len
                 if str_end > len(self.buffer):
