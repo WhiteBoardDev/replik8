@@ -29,15 +29,43 @@ def _reduce_errors(
         return possible[0]
 
 
+# TODO: should this per part of the TorrentFile constructor?  Why create an
+# invalid TorrentFile in the first place?  Why not stop it there, early?
 def _check_info_for_errors(torrent_file: TorrentFile) -> str | None:
     """
     Checks a given torrent file if it contains valid structure to be accepted by
     this tracker. Returns a string describing the error or None if it is accepted.
     Short circuits upon the first error encountered.
     """
+    SHA1_HASH_LEN_BYTES = 20
+    req_info_keys = [b"name", b"piece length", b"pieces"]
+    xor_info_keys = {b"length", b"files"}
+    req_files_keys = {b"length", b"path"}
 
-    # TODO implement
     info = torrent_file.get_info()
+
+    for key in req_info_keys:
+        if key not in info:
+            return f"missing required key: {key}"
+
+    pieces = info[b"pieces"]
+    if (len(pieces) % SHA1_HASH_LEN_BYTES) != 0:
+        return f"pieces must be a multiple of 20 (pieces={pieces})"
+
+    keys = xor_info_keys & set(info.keys())
+    if (keys == xor_info_keys) or (len(keys) == 0):
+        return f"must include one of {xor_info_keys}, but not both"
+
+    if b"files" in info and type(info[b"files"]) != list:
+        return "info 'files' must be a list"
+
+    for file in info[b"files"]:
+        if type(file) != dict:
+            return "elements of info 'files' list must be dicts"
+        if req_files_keys != set(file.keys()):
+            return f"file must contain {req_files_keys}"
+
+    return None
 
 
 def _add_key_if_present(key: bytes, src: dict, dest: dict):
