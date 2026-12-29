@@ -12,7 +12,7 @@ _logger = get_logger("torrent_registry")
 _path_validator = (
     FieldValidatorBuilder("path")
     .matches_regex(
-        r"^(?:/[a-zA-Z _]+){0,10}$",
+        r"^(?:/[a-zA-Z0-9 _]+){0,10}$",
         "Path must only contain alpha characters and spaces",
     )
     .build()
