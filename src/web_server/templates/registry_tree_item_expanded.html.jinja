@@ -6,7 +6,6 @@
        <strong>{{registry_tree_item.navigation_path.leaf_path}}</strong>
 
     </p>
-    <hr>
         <ul style="list-style: none;">
             {% for registry_tree_item in registry_tree_item.child_paths %}
             {% include 'registry_tree_item_collapsed.html.jinja' %}
@@ -15,8 +14,7 @@
         <ul>
             {% for registry_item in registry_tree_item.registry_items %}
             <li class="list-item-file" 
-            hx-get="/registry-item-detail?info_hash={{registry_item.info_hash_hex}}" hx-target="#right-col"> {{registry_item.name}}</li>
+            hx-get="/registry-item-detail?info_hash={{registry_item.info_hash_hex}}" hx-disinherit="*"> {{registry_item.name}}</li>
             {% endfor %}
         </ul>
-    <hr>
 </li>

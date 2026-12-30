@@ -4,7 +4,7 @@ from tracker.registry.registry_navigation import initialize_registry_navigation
 from web_server.page_handlers.RedeemInviteHandler import RedeemInviteHandler
 from web_server.page_handlers.SignOutHandler import SignOutHandler
 from web_server.page_handlers.UserManagementHandler import UserManagementHandler
-from web_server.page_handlers.RegistryItemDownloadHandler import (
+from web_server.page_handlers.RegistryItemAPIHandler import (
     RegistryItemAPIHandler,
 )
 from .page_handlers.RegistryItemDetailHander import RegistryItemDetailHandler

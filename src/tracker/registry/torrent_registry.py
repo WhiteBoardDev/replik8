@@ -96,7 +96,7 @@ def add_new_item(
     torrent_file: TorrentFile, user_id: str, description: str, path: str, server_id: str
 ) -> InvalidUserInputError | bytes:
     """
-    Adds a new file to the registry. returns info_hash of newly item added
+    Adds a new file to the registry. returns info_hash_v1 of newly item added
     """
     info_errors = _check_info_for_errors(torrent_file)
 

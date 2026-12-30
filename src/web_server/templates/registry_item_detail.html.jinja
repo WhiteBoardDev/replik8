@@ -1,15 +1,6 @@
-<div class="card">
+<div class="card" id="detail-card-{{registry_item_detail.info_hash_hex}}" hx-trigger="click consume">
     <div class="card-body">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                {% for nav_path in registry_item_detail.path_location %}
-                <li class="breadcrumb-item active" aria-current="page">{{nav_path}}&nbsp/&nbsp</li>
-                {% endfor %}
-            </ol>
-        </nav>
-        <div class="alert theme-primary" role="alert">
-            <h4>{{registry_item_detail.name}}</h4>
-        </div>
+        <h4>{{registry_item_detail.name}}</h4>
         <div class="content">
             <div class="row">
                 <div class="col">
@@ -24,7 +15,7 @@
                 </div>
                 <div class="col d-flex align-items-center">
                     <button type="button" class="btn btn-warning" 
-                    hx-target="#right-col" 
+                    hx-target="#detail-card-{{registry_item_detail.info_hash_hex}}" 
                     hx-get="{{registry_item_detail.edit_url}}"
                     >Edit</button>
                 </div>
