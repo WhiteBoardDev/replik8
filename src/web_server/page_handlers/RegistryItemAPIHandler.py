@@ -112,5 +112,6 @@ class RegistryItemAPIHandler(PageHandlerAbs):
             res.wfile.write(json.dumps({"error": add_result.message}).encode())
             return
 
+        res.send_header("Location", f"{self.get_routing_config().path}?info_hash={add_result.hex()}")
         res.send_response(200)
         res.end_headers()

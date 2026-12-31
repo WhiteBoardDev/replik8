@@ -1,8 +1,15 @@
 {% extends "page_shell.html.jinja" %}
 
 {% block left_content %}
-<div class="card">
-    <div class="card-content">
+    <div class="container py-4">
+        <h4>Instructions for adding a torrent</h4>
+        <ol>
+            <li>Create a torrent file using a client of your choice on your computer</li>
+            <li>Upload that torrent file using the form below</li>
+            <li>Ignore and/or delete the torrent file created on the first step</li>
+            <li>Download the new torrent file from the site</li>
+            <li>Add the torrent file to your torrent client to begin seeding</li>
+        </ol>
         <form hx-encoding='multipart/form-data'
            hx-target="body" 
            hx-swap="outerHTML" 
@@ -41,10 +48,4 @@
             </div>
         </form>
     </div>
-</div>
-
-<script>
-  const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
-  const popoverList = [...popoverTriggerList].map(el => new bootstrap.Popover(el));
-</script>
 {% endblock %}

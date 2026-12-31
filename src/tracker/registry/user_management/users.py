@@ -77,10 +77,13 @@ class UserRole(Enum):
 
 
 def create_user(
-    name: str, plaintext_password: str, role: UserRole, created_by: str
+    name: str, plaintext_password: str, role: UserRole, created_by: str, peer_key_override: str | None = None
 ) -> str | InvalidUserInputError:
     """
     Creates a new user account. returns the ID of the new user
+
+    peer_key_override must only be used for test automation!
+    TODO: figure out a safer way for tests to provide this override
     """
 
     possible_validation_error = validate_chain(
@@ -92,6 +95,9 @@ def create_user(
 
     pw_parts = _hash_pass(plaintext_password)
     peer_key = _generate_secure_string(36)
+    if peer_key_override:
+        peer_key = peer_key_override
+
     user = User(
         id=_generate_secure_string(12),
         name=name,
@@ -133,13 +139,13 @@ def authenticate_user_by_peer_key(peer_key: str) -> str | None:
     return None
 
 
-def _generate_secure_password():
+def _generate_secure_password() -> str:
     alphabet = string.ascii_letters + string.digits
     password = "".join(secrets.choice(alphabet) for _ in range(18))
     return password
 
 
-def root_user_check():
+def root_user_check(root_pass_seed: str | None, root_user_peer_key_override: str | None):
     table = _users_table()
 
     # Table check
@@ -175,8 +181,10 @@ def root_user_check():
     elif number_of_existing == 0:
         _logger.info("Inserting root user")
         password = _generate_secure_password()
+        if root_pass_seed and len(root_pass_seed) > 0:
+            password = root_pass_seed
         result = create_user(
-            name="root", plaintext_password=password, role=UserRole.ROOT, created_by=""
+            name="root", plaintext_password=password, role=UserRole.ROOT, created_by="", peer_key_override=root_user_peer_key_override
         )
         assert isinstance(result, str)
         _logger.info(
