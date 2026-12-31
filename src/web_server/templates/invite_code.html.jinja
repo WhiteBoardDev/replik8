@@ -15,17 +15,11 @@ function copyToClipboard(id_to_copy) {
     {% endif %}
     {% if invite_url is not none %}
         <div class="alert theme-accent">
-            <p>Share the following URL and secret with the person to invite. The invite expires in 3 days and can be used 1 time. Click to copy to clipboard.</p>
+            <p>Share the following URL with the person to invite. The invite expires in 3 days and can be used 1 time. Click to copy to clipboard.</p>
         </div>
         <h6>Invite URL</h6>
         <button onclick="copyToClipboard('invite_url')" class="btn btn-light">&#128203; 
-            <pre id="invite_url">{{invite_url}}</pre>
-        </button>
-        
-        <h6>Invite secret</h6>
-         
-        <button onclick="copyToClipboard('invite_secret')" class="btn btn-light">&#128203;
-            <pre id="invite_secret">{{invite_secret}}</pre>
+            <pre id="invite_url">{{invite_url}}#{{invite_secret}}</pre>
         </button>
 
     {% endif %}

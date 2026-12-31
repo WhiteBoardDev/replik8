@@ -26,6 +26,13 @@
   <div class="mb-3">
     <label for="invite_secret" class="form-label">Invite Secret</label>
     <input type="text" class="form-control" name="invite_secret" aria-describedby="invite_secret">
+    <script>
+        window.addEventListener("load", () => {
+            if (location.hash) {
+                document.getElementsByName("invite_secret")[0].value = location.hash.split("#")[1];
+            }
+        });
+    </script>
   </div>
   <div class="mb-3">
     <label for="username" class="form-label">Username</label>
