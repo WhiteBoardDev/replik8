@@ -1,6 +1,4 @@
-from dataclasses import dataclass
-from re import I
-from typing import Self, Iterator, Sequence
+from typing import Self, Sequence
 
 
 type AcceptedBencoderTypes = (
